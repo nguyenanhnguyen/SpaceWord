@@ -1,0 +1,16 @@
+# Phase 1, step 1 (tool check): English multi-token words, after Gren et al. (2026) / Kaplan et al. (2025).
+# Multi-token is defined by the tokenizer, so English items are model-specific.
+name: en_pud_qwen25
+language: en
+seed: 0
+corpus: [data/raw/en_pud/en_pud-ud-test.conllu]
+tokenizer: Qwen/Qwen2.5-0.5B   # Qwen2.5 sizes share one tokenizer
+tokenizer_revision: main
+min_tokens: 2
+min_position: 3
+max_context_tokens: null
+max_per_sentence: 2
+unique: true
+max_words: 250                 # Gren et al. use 250 unique words per language
+make_nonwords: true            # Kaplan et al. word/nonword control
+out_dir: data/processed/en_pud_qwen25

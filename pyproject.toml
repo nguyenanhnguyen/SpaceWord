@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spaceword"
+version = "0.1.0"
+description = "Probing syllable-to-word composition across spaces in LLMs for Vietnamese"
+requires-python = ">=3.10"
+# Exact pins live in requirements.txt; install them first, then `pip install -e . --no-deps`.
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

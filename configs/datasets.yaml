@@ -1,0 +1,18 @@
+# Public UD treebanks, pinned to one UD release tag (checked to exist on 2026-12-19).
+# VLSP 2013 and NIIVTB are NOT here: they are obtained through VLSP and must never
+# be committed or redistributed (CLAUDE.md, section 7).
+ud_release: r2.19
+raw_dir: data/raw
+treebanks:
+  vi_vtb:      # CC BY-SA 4.0, news, feasibility experiment
+    repo: UD_Vietnamese-VTB
+    files: [vi_vtb-ud-train.conllu, vi_vtb-ud-dev.conllu, vi_vtb-ud-test.conllu]
+  vi_tuecl:    # CC BY-SA 4.0, spoken-language control
+    repo: UD_Vietnamese-TueCL
+    files: [vi_tuecl-ud-test.conllu]
+  en_pud:      # CC BY-SA 3.0, the data of Gren et al. (2026) for the English tool check
+    repo: UD_English-PUD
+    files: [en_pud-ud-test.conllu]
+  en_ewt:      # CC BY-SA 4.0, larger English pool if PUD gives too few multi-token words
+    repo: UD_English-EWT
+    files: [en_ewt-ud-train.conllu, en_ewt-ud-dev.conllu, en_ewt-ud-test.conllu]

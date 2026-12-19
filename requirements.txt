@@ -1,0 +1,24 @@
+# Pinned 2026-12-19 to the latest releases on PyPI.
+# Status: the light group was installed and the unit tests pass. The heavy group
+# (torch / transformers / nnsight / nnterp) has NOT been installed together yet:
+# run `python scripts/check_env.py --model Qwen/Qwen2.5-0.5B` after installing,
+# and nnterp's own test suite, before trusting any number (CLAUDE.md, section 5).
+#
+# torch with CUDA on Windows: install it FIRST from the PyTorch index, e.g.
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cu128
+# (pick the CUDA build that matches the driver; check https://pytorch.org).
+
+# --- heavy: model + interpretability ---
+torch==2.16.0
+transformers==5.27.1   # nnterp 2.0.0 requires >= 5.19
+tokenizers==1.0.0
+huggingface-hub==2.8.0
+nnsight==0.8.4         # nnterp 2.0.0 requires >= 0.8
+nnterp==2.0.0          # 2.x API: layers[i].layer_output; patchscope_lens/logit_lens removed
+jaxtyping==0.3.11
+
+# --- light: data, stats, tests ---
+numpy==2.5.5
+scikit-learn==1.10.0
+pyyaml==6.0.5
+pytest==9.2.0

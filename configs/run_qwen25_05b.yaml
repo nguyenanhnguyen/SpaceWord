@@ -1,0 +1,22 @@
+# Model + readout settings shared by extract_states / run_patchscopes / run_probe.
+model:
+  name: Qwen/Qwen2.5-0.5B
+  revision: main            # pin to the commit sha recorded by the first run
+  dtype: float32            # ~2 GB of weights; fits 4 GB. Use bfloat16 for larger models.
+  device_map: auto
+seed: 0
+views: [context, isolated, isolated_last]
+extract_batch_size: 16
+patchscopes:
+  # Report every prompt (CLAUDE.md: English AND Vietnamese prompts).
+  prompts: [en_repeat_following, vi_lap_lai]
+  target_layer: 0           # 0 = Kaplan code (embedding injection); try "same" as well
+  max_new_tokens: 10
+  batch_size: 64
+  layers: all               # or a list of layer indices (0 = embeddings)
+probe:
+  kinds: [logreg, knn]
+  n_splits: 5
+bootstrap:
+  n_boot: 10000
+  alpha: 0.05

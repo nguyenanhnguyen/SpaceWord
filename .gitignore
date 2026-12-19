@@ -1,0 +1,18 @@
+# Data: never committed (VLSP / NIIVTB must not be redistributed; UD is re-downloadable)
+data/
+
+# Large run artefacts (configs, provenance and metrics JSON stay tracked)
+results/**/*.pt
+results/**/generations.jsonl
+
+# Secrets and environments
+.env
+env/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/

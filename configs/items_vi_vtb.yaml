@@ -1,0 +1,16 @@
+# Phase 1, step 2: two-syllable words of UD Vietnamese-VTB and cross-boundary controls.
+name: vi_vtb_2syl
+language: vi
+seed: 0
+corpus: [data/raw/vi_vtb/vi_vtb-ud-train.conllu, data/raw/vi_vtb/vi_vtb-ud-dev.conllu, data/raw/vi_vtb/vi_vtb-ud-test.conllu]
+# Every file whose multi-syllable words count as "words" when filtering controls.
+# More standards (VLSP 2013, NIIVTB) get added here once available.
+lexicon: [data/raw/vi_vtb/vi_vtb-ud-train.conllu, data/raw/vi_vtb/vi_vtb-ud-dev.conllu, data/raw/vi_vtb/vi_vtb-ud-test.conllu, data/raw/vi_tuecl/vi_tuecl-ud-test.conllu]
+n_syllables: 2
+min_position: 3            # skip the first tokens of a sentence (attention-sink effects; Gren et al.)
+max_context_tokens: null   # whole left context of the sentence
+max_per_sentence: 2
+unique: true               # one occurrence per distinct target
+max_words: 500
+max_controls: 500
+out_dir: data/processed/vi_vtb_2syl
